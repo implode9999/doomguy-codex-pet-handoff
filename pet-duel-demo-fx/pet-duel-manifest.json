@@ -1,0 +1,71 @@
+{
+  "petId": "doomguy-duel-fx",
+  "displayName": "Doom Pet Duel FX",
+  "asset": "../hatch-runs/doomguy/final/spritesheet.webp",
+  "cell": {
+    "width": 192,
+    "height": 208
+  },
+  "atlas": {
+    "columns": 8,
+    "rows": 9
+  },
+  "states": {
+    "idle": { "row": 0, "frames": 6, "fps": 7 },
+    "runningRight": { "row": 1, "frames": 8, "fps": 12 },
+    "runningLeft": { "row": 2, "frames": 8, "fps": 12 },
+    "waving": { "row": 3, "frames": 4, "fps": 8 },
+    "jumping": { "row": 4, "frames": 5, "fps": 10 },
+    "failed": { "row": 5, "frames": 8, "fps": 8 },
+    "waiting": { "row": 6, "frames": 6, "fps": 7 },
+    "running": { "row": 7, "frames": 6, "fps": 12 },
+    "review": { "row": 8, "frames": 6, "fps": 7 }
+  },
+  "duelStates": {
+    "spawnIn": {
+      "derivedFrom": "jumping",
+      "durationMs": 560,
+      "notes": "Code-driven scale, flash core, ring, and spark burst until dedicated frames exist."
+    },
+    "drawWeapon": {
+      "derivedFrom": "review",
+      "durationMs": 360,
+      "notes": "CSS weapon prop appears and rotates into aim."
+    },
+    "aim": {
+      "derivedFrom": "review",
+      "durationMs": 260,
+      "notes": "Brief lock-on pose."
+    },
+    "fire": {
+      "derivedFrom": "review",
+      "durationMs": 300,
+      "notes": "CSS recoil, muzzle flash, and beam effect."
+    },
+    "hitReact": {
+      "derivedFrom": "failed",
+      "durationMs": 520,
+      "notes": "Old pet is knocked back and flickers."
+    },
+    "defeated": {
+      "derivedFrom": "failed",
+      "durationMs": 860,
+      "notes": "Old pet dissolves into cartoon armor fragments without gore."
+    },
+    "victoryIdle": {
+      "derivedFrom": "waving",
+      "durationMs": 520,
+      "notes": "Incoming pet becomes the active pet."
+    },
+    "transferRun": {
+      "derivedFrom": "running",
+      "durationMs": 720,
+      "notes": "Optional short handoff run while the response streams."
+    },
+    "interrupt": {
+      "derivedFrom": "waiting",
+      "durationMs": 180,
+      "notes": "Used when a newer message cancels an active duel."
+    }
+  }
+}

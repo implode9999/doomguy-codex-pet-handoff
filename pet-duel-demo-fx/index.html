@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doom Pet Duel FX Prototype</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chat-panel" aria-label="Message transfer simulator">
+        <header class="topbar">
+          <div>
+            <h1>Doom Pet Duel FX</h1>
+            <p>Forked message lifecycle prototype with spawn flash, planted firing, and decomposing armor-frame defeat effects.</p>
+          </div>
+          <div class="status-pill" id="duel-status">idle</div>
+        </header>
+
+        <div class="message-stream" id="message-stream" aria-live="polite">
+          <article class="message assistant">
+            <span class="message-role">Assistant</span>
+            <p>The original Doom pet is waiting. Send a message to spawn the FX challenger.</p>
+          </article>
+        </div>
+
+        <form class="composer" id="composer">
+          <input id="message-input" type="text" autocomplete="off" value="Wake the new Doom pet" aria-label="Message text">
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+
+      <aside class="control-panel" aria-label="Pet controls">
+        <div class="control-group">
+          <h2>Event Bridge</h2>
+          <button id="trigger-message" type="button">New Message</button>
+          <button id="trigger-transfer" type="button">Transfer Start</button>
+          <button id="trigger-burst" type="button">Rapid Burst</button>
+        </div>
+
+        <div class="control-group">
+          <h2>Settings</h2>
+          <label class="toggle-row">
+            <input id="setting-combat" type="checkbox" checked>
+            <span>Combat transition</span>
+          </label>
+          <label class="toggle-row">
+            <input id="setting-reduced-motion" type="checkbox">
+            <span>Reduced motion</span>
+          </label>
+          <label class="toggle-row">
+            <input id="setting-cinematic" type="checkbox">
+            <span>Cinematic delay</span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <h2>Runtime Log</h2>
+          <ol class="event-log" id="event-log" aria-live="polite"></ol>
+        </div>
+      </aside>
+
+      <section class="stage-panel" aria-label="Pet stage">
+        <div class="stage-header">
+          <span>Pet stage</span>
+          <span id="active-pet-label">active: alpha</span>
+        </div>
+        <div class="pet-stage" id="pet-stage">
+          <div class="transfer-lane" id="transfer-lane"></div>
+          <div class="pet-message-bubble" id="pet-message-bubble" aria-live="polite">
+            <span class="pet-message-title" id="pet-message-title">Fix pet startup message</span>
+            <span id="pet-message-text">Eat This!</span>
+          </div>
+        </div>
+      </section>
+      <output id="qa-result" class="qa-result" aria-hidden="true"></output>
+    </main>
+
+    <script src="./pet-duel.js"></script>
+  </body>
+</html>
